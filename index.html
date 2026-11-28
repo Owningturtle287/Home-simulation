@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d2723">
+  <meta name="description" content="Walk through the furnished upstairs and garage with adjustable daylight, room lighting and interactive floor plan navigation.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <title>Home Simulator</title>
+</head>
+<body>
+  <main id="tour" aria-label="Home Simulator">
+    <div id="view" aria-label="Interactive 3D view"></div>
+    <div class="scrim" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11.1 12 4l9 7.1v7.2a1.6 1.6 0 0 1-1.6 1.6H4.6A1.6 1.6 0 0 1 3 18.3z"/><path d="M9.3 19.9v-6.5h5.4v6.5"/></svg></span>
+        <span>Home Simulator<small>Upstairs walkthrough</small></span>
+      </div>
+      <div class="mode" role="group" aria-label="View mode">
+        <button id="walk-mode" type="button" aria-pressed="true" title="Walk through the house (1)">Walk</button>
+        <button id="overview-mode" type="button" aria-pressed="false" title="See the 3D floor plan (2)">Overview</button>
+      </div>
+      <div class="tools" role="group" aria-label="Tour tools">
+        <button id="map-button" type="button" title="Floor plan (M)" aria-label="Floor plan" aria-controls="map-panel" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14m6-12v14"/></svg><span>Plan</span></button>
+        <button id="light-button" type="button" title="Lighting" aria-label="Lighting" aria-controls="light-panel" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg><span>Lighting</span></button>
+        <button id="install-button" type="button" title="Add to Home Screen" aria-label="Add to Home Screen" aria-controls="install-panel" aria-expanded="false"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M9.5 11.5h5m-2.5-2.5v5m-1 4.5h2"/></svg><span>Install</span></button>
+      </div>
+    </header>
+    <section id="map-panel" class="panel floating" aria-label="Floor plan" hidden>
+      <div class="panel-head"><h2>Floor plan</h2><button class="close" type="button" aria-label="Close floor plan">×</button></div>
+      <div id="floor-map"></div>
+      <p class="muted">Select a room to go there.</p>
+    </section>
+    <section id="light-panel" class="panel floating" aria-label="Lighting settings" hidden>
+      <div class="panel-head"><h2>Lighting</h2><button class="close" type="button" aria-label="Close lighting settings">×</button></div>
+      <label class="setting" for="hour"><span>Time of day</span><output id="clock" for="hour"></output></label>
+      <input id="hour" type="range" min="0" max="23.75" step=".25" value="14">
+      <div class="presets" role="group" aria-label="Time presets"><button type="button" data-hour="8">Morning</button><button type="button" data-hour="14">Day</button><button type="button" data-hour="18">Dusk</button><button type="button" data-hour="22">Night</button></div>
+      <label class="setting toggle"><span>Natural light</span><input id="daylight" type="checkbox" checked><i aria-hidden="true"></i></label>
+      <label class="setting toggle"><span>Interior lights</span><input id="fixtures" type="checkbox" checked><i aria-hidden="true"></i></label>
+      <label class="setting" for="brightness"><span>Light intensity</span><output id="intensity" for="brightness"></output></label>
+      <input id="brightness" type="range" min="0" max="1" step=".05" value=".65">
+      <label class="setting" for="quality"><span>Render quality</span><select id="quality"><option value="auto">Auto</option><option value="smooth">Smooth</option><option value="high">High</option></select></label>
+    </section>
+    <section id="install-panel" class="panel floating" aria-label="Install Home Simulator" hidden>
+      <div class="panel-head"><h2>Add to Home Screen</h2><button class="close" type="button" aria-label="Close installation instructions">×</button></div>
+      <p>Open this page in your phone’s browser.</p>
+      <p><strong>iPhone</strong> · In Safari, tap Share, choose Add to Home Screen, then turn on Open as Web App.</p>
+      <p><strong>Android</strong> · In Chrome, open the menu and choose Add to Home screen or Install app.</p>
+      <button id="native-install" class="solid" type="button" hidden>Install app</button>
+      <button id="copy-link" class="solid" type="button">Copy walkthrough link</button>
+      <p id="install-status" class="muted" role="status"></p>
+    </section>
+    <div id="joystick" role="presentation" hidden><div></div></div>
+    <aside id="tips" class="help" aria-label="Navigation controls">
+      <span class="desktop-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move <b>·</b> Drag to look <b>·</b> Click the floor to walk</span>
+      <span class="touch-hint">Drag to look <b>·</b> Use the stick to walk</span>
+      <span class="overview-hint">Drag to orbit <b>·</b> Scroll or pinch to zoom</span>
+    </aside>
+    <footer class="dock">
+      <div class="location" aria-live="polite"><h1 id="room-title">Living room</h1><p id="room-description"></p></div>
+      <nav id="rooms" aria-label="Go to a room"></nav>
+    </footer>
+    <div id="loading" class="loading" role="status"><div class="spinner" aria-hidden="true"></div><strong>Opening the house</strong><p>Preparing the 3D walkthrough</p></div>
+    <div id="message" class="message" role="status" hidden></div>
+    <noscript><p class="message">Enable JavaScript to use the 3D walkthrough.</p></noscript>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
