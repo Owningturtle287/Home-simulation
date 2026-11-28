@@ -28,7 +28,7 @@ export const outline = [[654,168],[1186,168],[1186,bend[1]],bend,diningEdge,wing
 export const rooms = [
   { id:'living', name:'Living room', shape:[[654,662],[1186,662],[1186,bend[1]],bend,frenchEnd,turn], at:[740,873], look:[1034,780], material:'oak' },
   { id:'dining', name:'Dining room', shape:[diningStart,wing(kitchenBottom,146),turn,frenchEnd,diningEdge], at:wing(-120,194), look:wing(-295,280), material:'oakAngled' },
-  { id:'kitchen', name:'Kitchen', shape:local([[-315,0],[kitchenTop,0],[kitchenBottom,146],[-270,146],[-270,93],[-315,39]]), at:wing(-86,65), look:wing(-260,65), material:'oakAngled' },
+  { id:'kitchen', name:'Kitchen', shape:local([[-315,0],[kitchenTop,0],[kitchenBottom,146],[-270,146],[-270,93],[-315,39]]), at:wing(-86,65), look:wing(-222,48), material:'oakAngled' },
   { id:'utility', name:'Utility room', shape:local([[-387,0],[-315,0],[-315,39],[-270,93],[-270,146],[-387,146]]), at:wing(-338,70), look:wing(-350,10), material:'utilityTile' },
   { id:'garage', name:'Garage', shape:local(rect(-690,0,303,wingDepth)), at:wing(-466,96), look:wing(-615,204), material:'concrete', level:GARAGE_LEVEL },
   { id:'hall', name:'Hallway', shape:[[654,331],[955,331],[955,443],[766,443],[766,662],[654,662]], at:[712,635], look:[709,399], material:'oak' },

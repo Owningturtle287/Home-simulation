@@ -112,7 +112,7 @@ export function createHouse(renderer){
       }
       const trim=['wood','closet','french','closed','pantry'].includes(kind)?'stained':'white';
       jamb(from,to,trim);
-      const closed=['entry','closed'].includes(kind);
+      const closed=['entry','closed','pantry'].includes(kind);
       if(kind==='closet'||kind==='french'){
         const half=w/2-.025, glazed=kind==='french';
         const left=leaf(half,trim,glazed), right=leaf(half,trim,glazed);

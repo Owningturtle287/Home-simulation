@@ -109,7 +109,8 @@ body[data-mode=overview] .desktop-hint,body[data-mode=overview] .touch-hint{disp
   #joystick>div{width:39px;height:39px}
   .message{bottom:124px}
 }
-@media (max-width:385px){.brand-mark{display:none}.brand{font-size:13px}.tools button{width:34px}}
+@media (max-width:440px){.brand-mark{display:none}}
+@media (max-width:385px){.brand{font-size:13px}.tools button{width:34px}}
 @media (max-height:480px) and (orientation:landscape){
   .location p{display:none}.dock{padding-top:5px}.help{display:none}#joystick{bottom:98px;width:72px;height:72px}.floating{max-height:calc(100% - 156px)}
 }
